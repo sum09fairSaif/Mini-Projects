@@ -242,7 +242,8 @@ def membership_update_next_year(swimming_club_member_details):
     print("If you are in the above list, my apologies. See you next time!")
     print()
     
-    for i in remove_indices:
+    # Remove from highest index first so we do not skip entries after shifts.
+    for i in sorted(remove_indices, reverse=True):
         swimming_club_member_details.pop(i)
         
     """updates the ages of the remaining members in the system"""
@@ -281,7 +282,7 @@ def membership_update_next_year(swimming_club_member_details):
         member[6] = member_annual_fee
             
         """sets every member's fee as not paid"""
-        if member[4] != "Golden" and member[5] == "Y":
+        if member[4] != "Golden":
             member[-1] = "N"
             
     """displays members according to membership type"""
