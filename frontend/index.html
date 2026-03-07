@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cancer Diagnostic Referral Tracking Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">CR</div>
+          <div>
+            <p class="brand-label">Cancer Referral Platform</p>
+            <p class="brand-subtitle">Interoperable Care Network</p>
+          </div>
+        </div>
+
+        <nav class="nav-group">
+          <p class="nav-title">Care Operations</p>
+          <a class="nav-link active" href="#">Referral Dashboard</a>
+          <a class="nav-link" href="#">Nurse Work Queue</a>
+          <a class="nav-link" href="#">Patient Timeline</a>
+          <a class="nav-link" href="#">Diagnostic Pathways</a>
+        </nav>
+
+        <nav class="nav-group">
+          <p class="nav-title">Interoperability</p>
+          <a class="nav-link" href="#">FHIR Exchange Monitor</a>
+          <a class="nav-link" href="#">Message Translation Hub</a>
+          <a class="nav-link" href="#">External Systems Registry</a>
+          <a class="nav-link" href="#">Consent & Audit</a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Facility Cluster</p>
+          <h3>Southern Oncology Network</h3>
+          <span class="chip chip-success">All pipelines healthy</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar card">
+          <div>
+            <p class="eyebrow">National Program</p>
+            <h1>Diagnostic Referral Coordination Center</h1>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="search">
+              <input type="search" placeholder="Search patient, referral ID, facility..." />
+            </label>
+            <button id="theme-toggle" class="btn btn-soft" type="button">Toggle theme</button>
+            <button class="btn btn-primary" type="button">+ Create Referral</button>
+          </div>
+        </header>
+
+        <section class="kpi-grid">
+          <article class="card kpi">
+            <p class="kpi-title">Active Referrals</p>
+            <p class="kpi-value" id="kpi-active">0</p>
+            <p class="kpi-meta">Across all connected facilities</p>
+          </article>
+          <article class="card kpi">
+            <p class="kpi-title">Completion Rate</p>
+            <p class="kpi-value">83.4%</p>
+            <p class="kpi-meta">Last 30 days, +6.1%</p>
+          </article>
+          <article class="card kpi">
+            <p class="kpi-title">Overdue Follow-ups</p>
+            <p class="kpi-value" id="kpi-overdue">0</p>
+            <p class="kpi-meta">Require nurse outreach today</p>
+          </article>
+          <article class="card kpi">
+            <p class="kpi-title">Interoperability Uptime</p>
+            <p class="kpi-value">99.97%</p>
+            <p class="kpi-meta">FHIR + HL7 translation bus</p>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <article class="card">
+            <div class="section-header">
+              <h2>Referral Pathway Bottlenecks</h2>
+              <span class="chip">Real-time</span>
+            </div>
+            <div class="pathway-grid">
+              <div class="pathway-step">
+                <p>Referral Created</p>
+                <strong>421</strong>
+                <span>100%</span>
+              </div>
+              <div class="pathway-step">
+                <p>Diagnostic Scheduled</p>
+                <strong>359</strong>
+                <span>85%</span>
+              </div>
+              <div class="pathway-step warning">
+                <p>Test Completed</p>
+                <strong>291</strong>
+                <span>69%</span>
+              </div>
+              <div class="pathway-step danger">
+                <p>Results Returned</p>
+                <strong>244</strong>
+                <span>58%</span>
+              </div>
+            </div>
+            <div class="progress-wrap">
+              <p>Most drop-offs occur between test completion and results return.</p>
+              <div class="progress-track">
+                <div class="progress-value" style="width: 58%"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="section-header">
+              <h2>Nurse Follow-up Queue</h2>
+              <div class="segmented">
+                <button class="seg active" data-filter="all" type="button">All</button>
+                <button class="seg" data-filter="overdue" type="button">Overdue</button>
+                <button class="seg" data-filter="today" type="button">Today</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Patient</th>
+                    <th>Referral Stage</th>
+                    <th>Facility</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="queue-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="card">
+            <div class="section-header">
+              <h2>Patient Timeline</h2>
+              <a href="#" class="link">View full timeline</a>
+            </div>
+            <ol class="timeline">
+              <li>
+                <span class="dot"></span>
+                <div>
+                  <h4>Biopsy report received</h4>
+                  <p>Central Pathology Lab • 12:38 PM</p>
+                </div>
+              </li>
+              <li>
+                <span class="dot"></span>
+                <div>
+                  <h4>Automated result alert sent to nurse navigator</h4>
+                  <p>System event • 12:39 PM</p>
+                </div>
+              </li>
+              <li>
+                <span class="dot"></span>
+                <div>
+                  <h4>Patient contacted via SMS in preferred language (en-ZA)</h4>
+                  <p>Notification engine • 12:41 PM</p>
+                </div>
+              </li>
+              <li>
+                <span class="dot"></span>
+                <div>
+                  <h4>Return-to-care appointment booked</h4>
+                  <p>Oncology Clinic A • 12:52 PM</p>
+                </div>
+              </li>
+            </ol>
+          </article>
+
+          <article class="card">
+            <div class="section-header">
+              <h2>Integration Health Monitor</h2>
+              <a href="#" class="link">Open management console</a>
+            </div>
+            <div class="health-list">
+              <div class="health-item">
+                <div>
+                  <h4>EHR HL7 ADT Feed</h4>
+                  <p>Message lag: 1.4s • Last sync 24s ago</p>
+                </div>
+                <span class="chip chip-success">Healthy</span>
+              </div>
+              <div class="health-item">
+                <div>
+                  <h4>Imaging Center FHIR API</h4>
+                  <p>Message lag: 2.2s • Last sync 15s ago</p>
+                </div>
+                <span class="chip chip-success">Healthy</span>
+              </div>
+              <div class="health-item">
+                <div>
+                  <h4>Pathology CSV Batch Import</h4>
+                  <p>2 parsing issues in latest file</p>
+                </div>
+                <span class="chip chip-warning">Needs review</span>
+              </div>
+              <div class="health-item">
+                <div>
+                  <h4>National MPI Federation (PIXm)</h4>
+                  <p>1 unresolved identity collision in review queue</p>
+                </div>
+                <span class="chip chip-danger">Action required</span>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
